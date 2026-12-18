@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar Registry submission metadata, prepared 2026-12-18 against
+# Palomar's submission standard (PalomarRegistry/PalomarPolicy
+# CONTRIBUTING.md, section 3, read that day) and the upstream
+# mathlib-initiative formalization.yaml v0.4 format; port completed
+# and verified locally 2026-12-19 (see status below).  Root licence
+# is MIT (author decision 2026-12-19), matching the LICENSE file at
+# the repository root; the submission is a dedicated repository
+# cut out from the existing development (author decision
+# 2026-12-19).  Remaining author confirmations are listed in
+# ../FORMALIZATION-TODO.md.
+
+version: "v0.4"
+
+project:
+  name: "Golden-window conjecture: Theorem 3.2(3) (conditional)"
+  description: >-
+    Conditional Lean 4 / Mathlib formalisation of Theorem 3.2(3) of
+    Takuya Nemoto's golden-window paper: along the curve where the base
+    and the hole move together, the Hausdorff dimension of the survivor
+    set of a beta-transformation with a hole is strictly increasing and
+    continuous on the golden window 1/phi < delta < 2/3 (phi the golden
+    ratio), with end limits 0 as delta decreases to 1/phi and 1 as delta
+    increases to 2/3. The result is stated conditionally: the
+    Lu-Steiner-Zou dimension formula (Theorem 3.2(1)(2) of the source
+    paper, a special case of their results) is an explicit hypothesis
+    (the LiteratureHypotheses typeclass), not an axiom and not proved
+    here. The equilibrium-payoff set of the conjecture and box
+    dimension are not formalised. The source paper is a preprint and
+    has not been peer reviewed.
+  authors:
+    - name: "Takuya Nemoto"
+      orcid: "0009-0000-1406-0547"
+  responsible_maintainers:
+    - name: "Takuya Nemoto"
+      orcid: "0009-0000-1406-0547"
+  # MIT throughout (author decision 2026-12-19); the single root
+  # LICENSE file carries the full MIT text with the same SPDX
+  # identifier. The existing development repository is two-licence
+  # (code MIT, texts CC BY 4.0); this dedicated submission
+  # repository is MIT only.
+  license: "MIT"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.DS", "math.NT"]
+  # 37B10 symbolic dynamics; 28A78 fractal geometry / Hausdorff dimension;
+  # 11A63 radix representations (beta-expansions). All three also appear
+  # in the Lu-Steiner-Zou subject classification.
+  msc2020: ["37B10", "28A78", "11A63"]
+
+sources:
+  - title: >-
+      Resolution of the Golden-Window Conjecture and Related Results on
+      beta-Transformations with a Hole and on the Trinity-Infinity
+      Series II Game
+    type: "paper"
+    relationship: "formalizes"
+    authors:
+      - name: "Takuya Nemoto"
+        orcid: "0009-0000-1406-0547"
+    identifier: "doi:10.6084/m9.figshare.35050300"
+    author_endorsement: "participated"
+    note: >-
+      Figshare preprint, 18 November 2026; not peer reviewed. This entry
+      formalises Theorem 3.2(3) only, the paper's new result, restated
+      conditionally as described in project.description. Theorems A-D of
+      the paper are formalised in the existing development but are not
+      part of this entry.
+  - title: "Hausdorff dimension of double base expansions and binary shifts with a hole"
+    type: "paper"
+    relationship: "background"
+    authors:
+      - "Jian Lu"
+      - "Wolfgang Steiner"
+      - "Yuru Zou"
+    identifier: "doi:10.1112/blms.70344"
+    note: >-
+      Bulletin of the London Mathematical Society (2026); also
+      arXiv:2509.04227. The dimension formula and bound used here as the
+      LiteratureHypotheses hypothesis (Theorem 3.2(1)(2) of the source
+      paper) are special cases of this paper's results (its Theorem 1.2
+      with Lemma 2.7, and Proposition 2.5, as cited in the source
+      paper). That formula is assumed, not formalised, in this entry.
+
+related_formalizations:
+  - id: "cpsbvbng26-dotcom/golden-window-resolution"
+    relationship: "adapts"
+    note: >-
+      The existing formalisation (lean/ in that repository, Lean/Mathlib
+      v4.15.0, about 12,700 lines) proves Theorem 3.2(3) and Theorems
+      A-D with no sorry, from four explicit axioms of which the main
+      theorem uses two. This Palomar entry ports the Theorem 3.2(3)
+      part of that development (GoldenWindowProof/Basic.lean, about
+      4,500 lines): toolchain upgrade to Lean/Mathlib v4.35.0-rc2,
+      Lean module system, and removal of all custom axioms by
+      restating Theorem 3.2(3) conditionally on the Lu-Steiner-Zou
+      dimension formula alone (zStar_spec proved from it, two unused
+      axioms deleted). Theorems A-D are not part of this entry. This
+      submission is a dedicated repository cut out from that
+      development (author decision 2026-12-19).
+
+status:
+  scope: >-
+    One compared theorem: GoldenWindow.theorem_3_2_3_along_curve,
+    conditional on LiteratureHypotheses, with the thirteen Challenge
+    definitions also compared (comparator.json definition_names).
+    The port (Lean/Mathlib v4.35.0-rc2, module system, conditional
+    restatement, Solution module) builds locally with no sorry
+    outside the deliberate Challenge sorry, #print axioms for
+    the main theorem shows only the three standard axioms, and
+    lake comparator accepts the Solution against the Challenge
+    (local run 2026-12-19; sandbox unavailable in that environment,
+    so Palomar's own sandboxed verification is still to come).
+    Counts below exclude the deliberate sorry in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # Verified locally 2026-12-19 by #print axioms on
+  # GoldenWindow.theorem_3_2_3_along_curve (Solution) and on
+  # GoldenWindowProof.theorem_3_2_3_along_curve and
+  # GoldenWindowProof.zStar_spec: only the three standard axioms.
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "GoldenWindow.theorem_3_2_3_along_curve"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Strict monotonicity and continuity of the Hausdorff dimension of
+        the survivor set on the golden window, with end limits 0 and 1,
+        conditional on the Lu-Steiner-Zou dimension formula
+        (LiteratureHypotheses). Sorry count excludes the deliberate
+        Challenge sorry; Solution and the proof library are sorry-free.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse (Meta AI)"]
+      framework: "Muse"
+      role: >-
+        Wrote the bulk of the existing Lean formalisation of the
+        golden-window results (the new part of Theorem 3.2(3) and
+        Theorems A-D) under the author's direction, at the author's
+        request that this agent, rather than Claude Code, carry the
+        formalisation.
+    - method: "agent"
+      models: ["Claude (Anthropic); exact model not recorded"]
+      framework: "Claude Code"
+      role: >-
+        Repository integration, audit and the Defense file of the
+        existing formalisation, and handover/verification work around
+        it. Also prepared the Palomar submission drafts (Challenge
+        statement surface, comparator configuration, this metadata
+        draft's predecessor).
+    - method: "manual"
+      role: >-
+        The author stated the conjecture and paper, chose the
+        formalisation scope and the explicit-axiom discipline, directed
+        the agents, and is responsible for the result and this metadata.
+  notes: >-
+    AI use is disclosed here and in the source repository. No AI system
+    is listed as an author or maintainer; responsibility rests with the
+    human author. Exact model versions and the division of individual
+    files between agents were not fully recorded and are to be confirmed
+    by the author before submission.
+
+fidelity:
+  divergences: >-
+    (1) Conditional statement: Theorem 3.2(3) is proved only under the
+    LiteratureHypotheses hypothesis, the Lu-Steiner-Zou dimension
+    formula with its bound and root characterisation (Theorem 3.2(1)(2)
+    of the source paper). That formula is literature, assumed here, not
+    formalised. (2) The statement is about the survivor set S of the
+    beta-transformation with a hole, as in the existing formalisation;
+    the equilibrium-payoff set T_delta of the conjecture is not defined
+    and the transfer from S to T_delta, which is in the paper only, is
+    not formalised. (3) Box dimension and the equality of box and
+    Hausdorff dimension are not formalised (Mathlib has no box
+    dimension). (4) The dimension function is the real number
+    (dimH S).toReal; inside the window the assumed formula gives
+    dimH S < 1, so the coercion loses nothing there, but the function is
+    not the ENNReal-valued Hausdorff dimension itself. (5) The map T is
+    defined by the left branch outside L union R; values there do not
+    affect the survivor set. (6) zStar is defined by classical choice of
+    a root of G = 1 when one exists; existence of that root in the
+    window is derived from the dimension-formula hypothesis
+    (zStar_spec, proved in the proof library; in the existing
+    development it was an axiom). (7) Measure zero of S and Theorems A-D are outside this
+    entry. Novelty of Theorem 3.2(3) beyond the source paper's own claim
+    has not been independently established; the source paper is a
+    non-peer-reviewed preprint.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human peer review of the source paper or of the formalisation.
+    The existing development carries a mechanical axiom audit
+    (Audit.lean: sorryAx count and per-theorem axiom dependencies) and
+    was audited by AI agents as recorded under automation, but no
+    independent human expert has reviewed the statement fidelity or the
+    proof. Palomar's own editorial review has not taken place.
+
+alignment:
+  namespace: "GoldenWindow"
+  statements:
+    - source: "Theorem 3.2(3) of the source paper (doi:10.6084/m9.figshare.35050300), conditional on Theorem 3.2(1)(2)"
+      lean: "GoldenWindow.theorem_3_2_3_along_curve"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Conditional restatement proved in Solution.lean by delegation
+        to GoldenWindowProof/Basic.lean (LiteratureHypotheses in place
+        of the dimension-formula axiom, zStar_spec proved from it,
+        two unused axioms deleted); builds on Lean/Mathlib
+        v4.35.0-rc2 with only the three standard axioms.

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldenWindow.theorem_3_2_3_along_curve"
+  ],
+  "definition_names": [
+    "GoldenWindow.φ",
+    "GoldenWindow.X",
+    "GoldenWindow.L",
+    "GoldenWindow.R",
+    "GoldenWindow.T",
+    "GoldenWindow.survivorS",
+    "GoldenWindow.forcedPath",
+    "GoldenWindow.returnSet",
+    "GoldenWindow.G",
+    "GoldenWindow.zStar",
+    "GoldenWindow.h",
+    "GoldenWindow.dim",
+    "GoldenWindow.window"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
